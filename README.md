@@ -39,4 +39,4 @@ More semester project repositories are being published here as they are cleaned 
 
 ## Contribution activity
 
-![Snake animation](https://github.com/afnanahmed424/afnanahmed424/blob/output/github-contribution-grid-snake.svg)
+![Snake animation](https://raw.githubusercontent.com/afnanahmed424/afnanahmed424/output/snake.gif)
