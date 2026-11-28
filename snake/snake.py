@@ -1,9 +1,8 @@
-import json, os, urllib.request
+import json, os, random, urllib.request
 from PIL import Image, ImageDraw
 
 USER = "afnanahmed424"
 COLORS = ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]
-SNAKE = "#f59e0b"
 
 def fetch_grid():
     token = os.environ.get("GITHUB_TOKEN")
@@ -18,44 +17,56 @@ def fetch_grid():
     return [[lvl[d["contributionLevel"]] for d in w["contributionDays"]] for w in weeks]
 
 def sample_grid():
-    import random
     random.seed(7)
     return [[random.choice([0,0,0,1,2,3]) if x > 38 else random.choice([0,0,0,0,1]) for y in range(7)] for x in range(53)]
 
 def main():
+    random.seed(3)
     grid = fetch_grid() or sample_grid()
     W = len(grid); H = 7
     cell, gap, pad = 12, 3, 10
     iw, ih = pad*2 + W*(cell+gap), pad*2 + H*(cell+gap)
-    path = []
-    for x in range(W):
-        ys = range(H) if x % 2 == 0 else range(H-1, -1, -1)
-        for y in ys:
-            path.append((x, y))
+    greens = {(x, y) for x in range(W) for y in range(H) if grid[x][y] > 0}
     eaten = set()
-    snake = []
+    snake = [(0, 3)]
     length = 4
     frames = []
-    for i, pos in enumerate(path):
-        snake.append(pos)
-        if grid[pos[0]][pos[1]] > 0 and pos not in eaten:
-            eaten.add(pos); length += 1
+    steps = 0
+    while len(eaten) < len(greens) and steps < 4000:
+        steps += 1
+        x, y = snake[-1]
+        opts = [(x+dx, y+dy) for dx, dy in ((1,0),(-1,0),(0,1),(0,-1))
+                if 0 <= x+dx < W and 0 <= y+dy < H and (x+dx, y+dy) not in snake[1:-1]]
+        if not opts:
+            opts = [(x+dx, y+dy) for dx, dy in ((1,0),(-1,0),(0,1),(0,-1))
+                    if 0 <= x+dx < W and 0 <= y+dy < H]
+        food = [o for o in opts if o in greens and o not in eaten]
+        if food:
+            nxt = random.choice(food)
+        else:
+            rest = [g for g in greens if g not in eaten]
+            def dist(o):
+                return min(abs(o[0]-g[0]) + abs(o[1]-g[1]) for g in rest)
+            opts.sort(key=dist)
+            nxt = random.choice(opts[:2])
+        snake.append(nxt)
+        if nxt in greens and nxt not in eaten:
+            eaten.add(nxt); length += 1
         while len(snake) > length:
             snake.pop(0)
-        if i % 2 == 0 or i == len(path)-1:
-            im = Image.new("RGB", (iw, ih), "white"); d = ImageDraw.Draw(im)
-            for x in range(W):
-                for y in range(H):
-                    c = "#ebedf0" if (x, y) in eaten else COLORS[grid[x][y]]
-                    px, py = pad + x*(cell+gap), pad + y*(cell+gap)
-                    d.rounded_rectangle((px, py, px+cell, py+cell), 3, fill=c)
-            for j, (x, y) in enumerate(snake):
-                px, py = pad + x*(cell+gap), pad + y*(cell+gap)
-                d.rounded_rectangle((px, py, px+cell, py+cell), 3, fill=SNAKE if j == len(snake)-1 else "#fbbf24")
-            frames.append(im)
+        im = Image.new("RGB", (iw, ih), "white"); d = ImageDraw.Draw(im)
+        for gx in range(W):
+            for gy in range(H):
+                c = "#ebedf0" if (gx, gy) in eaten else COLORS[grid[gx][gy]]
+                px, py = pad + gx*(cell+gap), pad + gy*(cell+gap)
+                d.rounded_rectangle((px, py, px+cell, py+cell), 3, fill=c)
+        for j, (sx, sy) in enumerate(snake):
+            px, py = pad + sx*(cell+gap), pad + sy*(cell+gap)
+            d.rounded_rectangle((px, py, px+cell, py+cell), 3, fill="#f59e0b" if j == len(snake)-1 else "#fbbf24")
+        frames.append(im)
     out = os.environ.get("OUT", "snake.gif")
-    frames[0].save(out, save_all=True, append_images=frames[1:], duration=70, loop=0)
-    print("frames", len(frames), "final length", length)
+    frames[0].save(out, save_all=True, append_images=frames[1:], duration=110, loop=0)
+    print("frames", len(frames), "eaten", len(eaten), "of", len(greens))
 
 if __name__ == "__main__":
     main()
