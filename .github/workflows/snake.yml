@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow
-      - run: mkdir -p dist && OUT=dist/snake.gif python snake/snake_gif.py
+      - run: mkdir -p dist && OUT=dist/snake.gif python snake/snake.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - uses: crazy-max/ghaction-github-pages@v4
