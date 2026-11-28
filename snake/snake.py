@@ -32,7 +32,7 @@ def main():
     length = 4
     frames = []
     steps = 0
-    while len(eaten) < len(greens) and steps < 4000:
+    while len(eaten) < len(greens) and steps < 6000:
         steps += 1
         x, y = snake[-1]
         opts = [(x+dx, y+dy) for dx, dy in ((1,0),(-1,0),(0,1),(0,-1))
@@ -41,8 +41,10 @@ def main():
             opts = [(x+dx, y+dy) for dx, dy in ((1,0),(-1,0),(0,1),(0,-1))
                     if 0 <= x+dx < W and 0 <= y+dy < H]
         food = [o for o in opts if o in greens and o not in eaten]
-        if food:
+        if food and random.random() < 0.8:
             nxt = random.choice(food)
+        elif random.random() < 0.55:
+            nxt = random.choice(opts)
         else:
             rest = [g for g in greens if g not in eaten]
             def dist(o):
