@@ -21,6 +21,7 @@ A web tutor that reads webcam cues (gaze, blinks, yawns, head pose) and learning
 | Project | What it does | Built with |
 |---|---|---|
 | [Hospital Management System](https://github.com/afnanahmed424/hospital-management-system) | Hospital records with assigned doctors, regular/new patients and checkups — [live demo](https://afnanahmed424.github.io/hospital-management-system/) | SQL Server, HTML, CSS, JavaScript |
+| [Elevator Controller](https://github.com/afnanahmed424/elevator-controller) | 8-floor elevator controller with FSM and seven segment display | Verilog |
 | [Math Hangman Game](https://github.com/afnanahmed424/math-hangman-game) | GUI game: 10 BODMAS maths questions, hangman drawn in 5 parts | Java Swing |
 | [Library Management System](https://github.com/afnanahmed424/library-management-system) | Console library system with file storage | C++ |
 | [Personal Portfolio Website](https://github.com/afnanahmed424/personal-portfolio-website) | Personal portfolio site — [live demo](https://afnanahmed424.github.io/personal-portfolio-website/) | HTML, CSS, JavaScript |
