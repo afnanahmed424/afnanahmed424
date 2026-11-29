@@ -14,7 +14,7 @@ def fetch_grid():
     data = json.load(urllib.request.urlopen(req))
     weeks = data["data"]["user"]["contributionsCollection"]["contributionCalendar"]["weeks"]
     lvl = {"NONE":0,"FIRST_QUARTILE":1,"SECOND_QUARTILE":2,"THIRD_QUARTILE":3,"FOURTH_QUARTILE":4}
-    return [[lvl[d["contributionLevel"]] for d in w["contributionDays"]] for w in weeks]
+    return [([lvl[d["contributionLevel"]] for d in w["contributionDays"]] + [0]*7)[:7] for w in weeks]
 
 def sample_grid():
     random.seed(7)
