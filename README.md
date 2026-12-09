@@ -27,6 +27,7 @@ A web tutor that reads webcam cues (gaze, blinks, yawns, head pose) and learning
 | [Network Intrusion Detector](https://github.com/afnanahmed424/network-intrusion-detector) | Detects port scans, SYN floods, ARP spoofing and DNS tunneling in packet records | Python |
 | [Drone Swarm Coordination](https://github.com/afnanahmed424/drone-swarm-coordination) | Multi-agent reinforcement learning simulation for drone search and rescue, with benchmark and ablation study | Python |
 | [Distributed Job Engine](https://github.com/afnanahmed424/distributed-job-engine) | Workflow orchestration engine with DAG scheduling, worker heartbeats, retries, DLQ and GUI | Python, FastAPI |
+| [Advanced Hospital Management System](https://github.com/afnanahmed424/advanced-hospital-management-system-neo4j) | Hospital system extended with Neo4j graph database, Cypher queries and large test data | Neo4j, Cypher, Python |
 | [Math Hangman Game](https://github.com/afnanahmed424/math-hangman-game) | GUI game: 10 BODMAS maths questions, hangman drawn in 5 parts | Java Swing |
 | [Library Management System](https://github.com/afnanahmed424/library-management-system) | Console library system with file storage | C++ |
 | [Personal Portfolio Website](https://github.com/afnanahmed424/personal-portfolio-website) | Personal portfolio site — [live demo](https://afnanahmed424.github.io/personal-portfolio-website/) | HTML, CSS, JavaScript |
